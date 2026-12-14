@@ -1,676 +1,250 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d35">
-
-<title>RAWABIT LIVE | Sports Results</title>
-
+<title>Rawabit Live | Sports Results</title>
 <style>
+:root {
+  --navy:#101d35;
+  --blue:#1769aa;
+  --gold:#d6a83d;
+  --bg:#f3f6fa;
+  --muted:#718096;
+}
 *{box-sizing:border-box}
-
 body{
   margin:0;
-  background:#f2f5fa;
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
   color:#17243a;
-  font-family:Arial,sans-serif;
 }
-
 header{
-  background:#101d35;
+  background:var(--navy);
   color:white;
   padding:18px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
-}
-
-.logo{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-size:24px;
-  font-weight:bold;
-}
-
-.logo img{
-  width:52px;
-  height:52px;
-  object-fit:contain;
-}
-
-.logo span{color:#32b878}
-
-.header-right{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.live{
-  background:#16794b;
-  padding:8px 12px;
-  border-radius:20px;
-  font-size:12px;
-  white-space:nowrap;
-}
-
-.lang-btn{
-  background:white;
-  color:#101d35;
-  border:0;
-  padding:9px 14px;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-main{
-  max-width:1100px;
-  margin:25px auto;
-  padding:0 16px;
-}
-
-h2{font-size:21px}
-
-.muted{color:#7a8698}
-
-.search{
-  width:100%;
-  padding:15px;
-  border:1px solid #dce2eb;
-  border-radius:10px;
-  font-size:15px;
-  margin:12px 0;
-}
-
-.filters{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:10px 0;
-}
-
-.filters button{
-  border:0;
-  border-radius:20px;
-  padding:10px 17px;
-  background:white;
-  white-space:nowrap;
-  cursor:pointer;
-}
-
-.filters button.active{
-  background:#101d35;
-  color:white;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:20px 0;
-}
-
-.stat,.match{
-  background:white;
-  padding:17px;
-  border-radius:12px;
-  box-shadow:0 2px 8px #15233a0c;
-}
-
-.stat strong{
-  display:block;
-  font-size:25px;
-  color:#142b50;
-  margin-bottom:5px;
-}
-
-.match{
-  margin:12px 0;
-  border-inline-start:4px solid #21a36a;
-}
-
-.match-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.tag{
-  font-size:12px;
-  color:#16794b;
-  background:#e5f7ee;
-  padding:5px 9px;
-  border-radius:15px;
-}
-
-.source-select{
-  width:100%;
-  padding:12px;
-  margin:12px 0;
-  border:1px solid #dce2eb;
-  border-radius:8px;
-  font-size:15px;
-  background:white;
-}
-
-.source-item{
-  background:#f8fafd;
-  border:1px solid #e3e9f1;
-  border-radius:10px;
-  padding:15px;
-  margin:12px 0;
-}
-
-.source-item a{
-  color:#16794b;
-  font-weight:bold;
-  text-decoration:none;
-}
-
-.source-item a:hover{text-decoration:underline}
-
-.source-links{
-  display:flex;
   gap:15px;
   flex-wrap:wrap;
-  margin-top:12px;
 }
-
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:55px;height:55px;object-fit:contain}
+.brand h1{font-size:23px;margin:0}
+.brand p{margin:5px 0 0;color:#b8c9dc;font-size:12px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{
+  background:linear-gradient(120deg,#102442,#1769aa);
+  color:white;padding:55px 6%;
+}
+.hero h2{font-size:32px;margin:0 0 12px}
+.hero p{color:#d5e4f4;line-height:1.8}
+.container{max-width:1200px;margin:auto;padding:30px 5%}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin-bottom:20px
+}
+.section-title h2{font-size:22px;margin:0}
+.tag{
+  background:#e5edf6;color:#24547e;
+  padding:7px 12px;border-radius:20px;font-size:12px
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:-25px;position:relative
+}
+.stat{
+  background:white;padding:20px;border-radius:12px;
+  box-shadow:0 4px 15px #152b4610
+}
+.stat strong{font-size:27px;color:var(--blue);display:block}
+.stat span{color:var(--muted);font-size:13px}
+.sports{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px
+}
+.sport{
+  background:white;border-radius:12px;padding:19px;
+  border:1px solid #e5eaf0;transition:.2s
+}
+.sport:hover{transform:translateY(-3px);border-color:var(--blue)}
+.sport h3{margin:0 0 9px;font-size:17px}
+.sport p{margin:0;color:var(--muted);font-size:13px}
+.source-list{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.source{
+  background:white;padding:19px;border-radius:12px;
+  border:1px solid #e5eaf0
+}
+.source h3{margin:0 0 8px;font-size:16px}
+.source p{color:var(--muted);font-size:13px;line-height:1.6}
+.status{
+  display:inline-block;padding:6px 10px;border-radius:20px;
+  background:#fff3d9;color:#94630a;font-size:11px
+}
+.search{
+  width:100%;padding:14px;border:1px solid #dce3ec;
+  border-radius:9px;font-size:15px;margin-bottom:20px;
+  outline-color:var(--blue)
+}
+.empty{
+  background:white;border:1px dashed #cbd5e1;
+  padding:35px 15px;text-align:center;border-radius:12px;
+  color:var(--muted);line-height:2
+}
 footer{
-  text-align:center;
-  padding:30px;
-  color:#7a8698;
-  font-size:12px;
+  background:var(--navy);color:#c6d3e2;
+  text-align:center;padding:25px;font-size:12px;line-height:2
 }
-
-[hidden]{display:none!important}
-
-@media(max-width:600px){
-  header{padding:14px}
-  .logo{font-size:19px;gap:7px}
-  .logo img{width:42px;height:42px}
-  .header-right{gap:7px}
-  .live{font-size:10px;padding:7px}
-  .lang-btn{padding:8px}
-  .stats{gap:7px}
-  .stat{padding:12px 8px}
-  .stat strong{font-size:21px}
-  .match{padding:13px}
+footer strong{color:white}
+@media(max-width:700px){
+  header{padding:15px 4%}
+  nav{gap:12px}
+  .hero{padding:35px 5%}
+  .hero h2{font-size:25px}
+  .sports{grid-template-columns:repeat(2,1fr)}
+  .source-list{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+  .sports{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-
-  <div class="logo">
-    <img src="Logo.png" alt="Rawabit Logo">
-    RAWABIT <span>LIVE</span>
-  </div>
-
-  <div class="header-right">
-
-    <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">
-      English
-    </button>
-
-    <div class="live" data-i18n="monitor">
-      ● متابعة الرياضة
+  <div class="brand">
+    <img src="Logo.png" alt="Rawabit Logo"
+      onerror="this.style.display='none'">
+    <div>
+      <h1>RAWABIT LIVE</h1>
+      <p>International Sports Results Platform</p>
     </div>
-
   </div>
-
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#sports">الرياضات</a>
+    <a href="#live">النتائج المباشرة</a>
+    <a href="#sources">مصادر النتائج</a>
+  </nav>
 </header>
 
-<main>
-
-  <h2 data-i18n="title">متابعة النتائج الرياضية</h2>
-
-  <p class="muted" data-i18n="subtitle">
-    كل النتائج الرياضية في مكان واحد
+<section class="hero" id="home">
+  <h2>متابعة النتائج الرياضية لحظة بلحظة</h2>
+  <p>
+    منصة روابط لمتابعة البطولات والنتائج الرياضية الدولية
+    من المصادر الرسمية ومنصات النتائج المباشرة حول العالم.
   </p>
+</section>
 
-  <input
-    class="search"
-    id="search"
-    data-i18n-placeholder="search"
-    placeholder="ابحث عن لعبة أو بطولة أو لاعب أو مصدر..."
-  >
+<main class="container">
 
-  <div class="filters">
-
-    <button class="active" data-sport="all" data-i18n="all"
-      onclick="filterSport('all',this)">الكل</button>
-
-    <button data-sport="taekwondo" data-i18n="taekwondo"
-      onclick="filterSport('taekwondo',this)">تايكوندو</button>
-
-    <button data-sport="fencing" data-i18n="fencing"
-      onclick="filterSport('fencing',this)">مبارزة</button>
-
-    <button data-sport="weightlifting" data-i18n="weightlifting"
-      onclick="filterSport('weightlifting',this)">رفع الأثقال</button>
-
-    <button data-sport="wrestling" data-i18n="wrestling"
-      onclick="filterSport('wrestling',this)">مصارعة</button>
-
-    <button data-sport="shooting" data-i18n="shooting"
-      onclick="filterSport('shooting',this)">رماية</button>
-
-    <button data-sport="athletics" data-i18n="athletics"
-      onclick="filterSport('athletics',this)">ألعاب القوى</button>
-
-    <button data-sport="swimming" data-i18n="swimming"
-      onclick="filterSport('swimming',this)">سباحة</button>
-
-  </div>
-
-  <div class="stats">
-
+  <section class="stats">
     <div class="stat">
-      <strong>—</strong>
-      <small data-i18n="competitions">البطولات الجارية</small>
+      <strong>09</strong>
+      <span>رياضات معتمدة</span>
+    </div>
+    <div class="stat">
+      <strong>00</strong>
+      <span>بطولات LIVE متصلة حالياً</span>
+    </div>
+    <div class="stat">
+      <strong>00</strong>
+      <span>مصادر نتائج متصلة</span>
+    </div>
+  </section>
+
+  <section id="sports" style="margin-top:45px">
+    <div class="section-title">
+      <h2>الرياضات المعتمدة</h2>
+      <span class="tag">9 Sports</span>
     </div>
 
-    <div class="stat">
-      <strong>—</strong>
-      <small data-i18n="results">نتائج اليوم</small>
+    <input id="sportSearch" class="search"
+      type="search" placeholder="ابحث عن رياضة...">
+
+    <div class="sports" id="sportsGrid">
+      <div class="sport"><h3>🥋 التايكوندو</h3><p>Taekwondo</p></div>
+      <div class="sport"><h3>🤺 السلاح</h3><p>Fencing</p></div>
+      <div class="sport"><h3>🏋️ رفع الأثقال</h3><p>Weightlifting</p></div>
+      <div class="sport"><h3>🤼 المصارعة</h3><p>Wrestling</p></div>
+      <div class="sport"><h3>🎯 الرماية</h3><p>Shooting</p></div>
+      <div class="sport"><h3>🏃 ألعاب القوى</h3><p>Athletics</p></div>
+      <div class="sport"><h3>🥋 الجودو</h3><p>Judo</p></div>
+      <div class="sport"><h3>🏅 الخماسي الحديث</h3><p>Modern Pentathlon</p></div>
+      <div class="sport"><h3>🎾 الاسكواش</h3><p>Squash</p></div>
+    </div>
+  </section>
+
+  <section id="live" style="margin-top:45px">
+    <div class="section-title">
+      <h2>🔴 البطولات والنتائج المباشرة</h2>
+      <span class="tag">LIVE RESULTS</span>
     </div>
 
-    <div class="stat">
-      <strong>—</strong>
-      <small data-i18n="updates">التحديثات الجديدة</small>
+    <div class="empty">
+      <strong>لا توجد نتائج مباشرة متصلة حالياً</strong><br>
+      سيتم عرض البطولات والمباريات والنتائج هنا
+      بمجرد ربط مصادر البيانات الحقيقية.
+    </div>
+  </section>
+
+  <section id="sources" style="margin-top:45px">
+    <div class="section-title">
+      <h2>مصادر النتائج الرياضية</h2>
+      <span class="tag">DATA SOURCES</span>
     </div>
 
-  </div>
-
-  <h2 data-i18n="latest">آخر النتائج والتحديثات</h2>
-
-  <p class="muted" data-i18n="description">
-    اختر الرياضة ومصدر النتائج لمتابعة البطولات.
-  </p>
-
-  <div id="results">
-
-    <!-- TAEKWONDO -->
-
-    <div class="match" data-sport="taekwondo">
-
-      <div class="match-top">
-        <b data-i18n="taekwondoTitle">🥋 التايكوندو | TAEKWONDO</b>
-        <span class="tag" data-i18n="multiple">مصادر متعددة</span>
+    <div class="source-list">
+      <div class="source">
+        <h3>🥋 UPTKD</h3>
+        <p>Taekwondo – منصة نتائج وإدارة بطولات التايكوندو.</p>
+        <span class="status">في انتظار الربط</span>
       </div>
 
-      <p class="muted" data-i18n="tkDescription">
-        متابعة البطولات والنتائج من الاتحادات الرياضية
-      </p>
-
-      <label for="sourceFilter">
-        <b data-i18n="chooseSource">اختر مصدر النتائج:</b>
-      </label>
-
-      <select id="sourceFilter" class="source-select"
-        onchange="applyFilters()">
-
-        <option value="all" data-i18n="allSources">جميع المصادر</option>
-        <option value="wt">World Taekwondo</option>
-        <option value="africa">African Taekwondo Union</option>
-        <option value="europe">European Taekwondo Union</option>
-        <option value="asia">Asian Taekwondo Union</option>
-        <option value="national" data-i18n="national">الاتحادات الوطنية</option>
-
-      </select>
-
-      <div id="taekwondoSources">
-
-        <div class="source-item" data-source="wt">
-
-          <div class="match-top">
-            <b>World Taekwondo</b>
-            <span class="tag" data-i18n="international">المصدر الدولي</span>
-          </div>
-
-          <p class="muted" data-i18n="worldDesc">
-            الاتحاد الدولي للتايكوندو
-          </p>
-
-          <div class="source-links">
-
-            <a href="https://results.worldtaekwondo.org/"
-              target="_blank" rel="noopener noreferrer"
-              data-i18n="officialResults">
-              النتائج الرسمية
-            </a>
-
-            <a href="https://results.worldtaekwondo.org/competitions"
-              target="_blank" rel="noopener noreferrer"
-              data-i18n="competitionsLink">
-              البطولات
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="source-item" data-source="africa">
-
-          <b>African Taekwondo Union</b>
-
-          <p class="muted" data-i18n="africaDesc">
-            الاتحاد الأفريقي للتايكوندو
-          </p>
-
-          <span class="tag" data-i18n="pending">
-            بانتظار التحقق من رابط النتائج
-          </span>
-
-        </div>
-
-        <div class="source-item" data-source="europe">
-
-          <b>European Taekwondo Union</b>
-
-          <p class="muted" data-i18n="europeDesc">
-            الاتحاد الأوروبي للتايكوندو
-          </p>
-
-          <span class="tag" data-i18n="pending">
-            بانتظار التحقق من رابط النتائج
-          </span>
-
-        </div>
-
-        <div class="source-item" data-source="asia">
-
-          <b>Asian Taekwondo Union</b>
-
-          <p class="muted" data-i18n="asiaDesc">
-            الاتحاد الآسيوي للتايكوندو
-          </p>
-
-          <span class="tag" data-i18n="pending">
-            بانتظار التحقق من رابط النتائج
-          </span>
-
-        </div>
-
-        <div class="source-item" data-source="national">
-
-          <b data-i18n="nationalTitle">الاتحادات الوطنية للتايكوندو</b>
-
-          <p class="muted" data-i18n="nationalDesc">
-            نتائج البطولات المحلية
-          </p>
-
-          <span class="tag" data-i18n="pending">
-            بانتظار التحقق من رابط النتائج
-          </span>
-
-        </div>
-
+      <div class="source">
+        <h3>🤺 Fencing Time Live</h3>
+        <p>Fencing – نتائج المباريات والمجموعات والأدوار.</p>
+        <span class="status">في انتظار الربط</span>
       </div>
 
+      <div class="source">
+        <h3>🌐 Official Federation Sources</h3>
+        <p>مصادر الاتحادات الدولية والقارية والوطنية.</p>
+        <span class="status">في انتظار الربط</span>
+      </div>
+
+      <div class="source">
+        <h3>🤖 AI Sports Research</h3>
+        <p>محرك البحث الذكي لاكتشاف البطولات ومصادر النتائج والتحقق منها.</p>
+        <span class="status">في انتظار التفعيل</span>
+      </div>
     </div>
-
-    <!-- OTHER SPORTS -->
-
-    <div class="match" data-sport="fencing">
-      <b data-i18n="fencing">مبارزة</b>
-      <span class="tag" data-i18n="waiting">بانتظار ربط المصدر</span>
-    </div>
-
-    <div class="match" data-sport="weightlifting">
-      <b data-i18n="weightlifting">رفع الأثقال</b>
-      <span class="tag" data-i18n="waiting">بانتظار ربط المصدر</span>
-    </div>
-
-    <div class="match" data-sport="wrestling">
-      <b data-i18n="wrestling">مصارعة</b>
-      <span class="tag" data-i18n="waiting">بانتظار ربط المصدر</span>
-    </div>
-
-    <div class="match" data-sport="shooting">
-      <b data-i18n="shooting">رماية</b>
-      <span class="tag" data-i18n="waiting">بانتظار ربط المصدر</span>
-    </div>
-
-    <div class="match" data-sport="athletics">
-      <b data-i18n="athletics">ألعاب القوى</b>
-      <span class="tag" data-i18n="waiting">بانتظار ربط المصدر</span>
-    </div>
-
-    <div class="match" data-sport="swimming">
-      <b data-i18n="swimming">سباحة</b>
-      <span class="tag" data-i18n="waiting">بانتظار ربط المصدر</span>
-    </div>
-
-  </div>
+  </section>
 
 </main>
 
-<footer data-i18n="footer">
-  RAWABIT LIVE © 2026 — Sports Results Monitor
+<footer>
+  <strong>RAWABIT LIVE</strong><br>
+  Powered by Rawabit Sports<br>
+  International Sports Results & Live Coverage
 </footer>
 
 <script>
+const search = document.getElementById('sportSearch');
+const sports = document.querySelectorAll('.sport');
 
-const translations = {
-
-ar:{
-  monitor:"● متابعة الرياضة",
-  title:"متابعة النتائج الرياضية",
-  subtitle:"كل النتائج الرياضية في مكان واحد",
-  search:"ابحث عن لعبة أو بطولة أو لاعب أو مصدر...",
-  all:"الكل",
-  taekwondo:"تايكوندو",
-  fencing:"مبارزة",
-  weightlifting:"رفع الأثقال",
-  wrestling:"مصارعة",
-  shooting:"رماية",
-  athletics:"ألعاب القوى",
-  swimming:"سباحة",
-  competitions:"البطولات الجارية",
-  results:"نتائج اليوم",
-  updates:"التحديثات الجديدة",
-  latest:"آخر النتائج والتحديثات",
-  description:"اختر الرياضة ومصدر النتائج لمتابعة البطولات.",
-  taekwondoTitle:"🥋 التايكوندو | TAEKWONDO",
-  multiple:"مصادر متعددة",
-  tkDescription:"متابعة البطولات والنتائج من الاتحادات الرياضية",
-  chooseSource:"اختر مصدر النتائج:",
-  allSources:"جميع المصادر",
-  national:"الاتحادات الوطنية",
-  international:"المصدر الدولي",
-  worldDesc:"الاتحاد الدولي للتايكوندو",
-  officialResults:"النتائج الرسمية",
-  competitionsLink:"البطولات",
-  africaDesc:"الاتحاد الأفريقي للتايكوندو",
-  europeDesc:"الاتحاد الأوروبي للتايكوندو",
-  asiaDesc:"الاتحاد الآسيوي للتايكوندو",
-  nationalTitle:"الاتحادات الوطنية للتايكوندو",
-  nationalDesc:"نتائج البطولات المحلية",
-  pending:"بانتظار التحقق من رابط النتائج",
-  waiting:"بانتظار ربط المصدر",
-  footer:"RAWABIT LIVE © 2026 — Sports Results Monitor"
-},
-
-en:{
-  monitor:"● SPORTS MONITOR",
-  title:"Sports Results",
-  subtitle:"All sports results in one place",
-  search:"Search sport, competition, athlete or source...",
-  all:"All",
-  taekwondo:"Taekwondo",
-  fencing:"Fencing",
-  weightlifting:"Weightlifting",
-  wrestling:"Wrestling",
-  shooting:"Shooting",
-  athletics:"Athletics",
-  swimming:"Swimming",
-  competitions:"Ongoing Competitions",
-  results:"Today's Results",
-  updates:"New Updates",
-  latest:"Latest Results & Updates",
-  description:"Choose a sport and results source to follow competitions.",
-  taekwondoTitle:"🥋 TAEKWONDO",
-  multiple:"Multiple Sources",
-  tkDescription:"Follow competitions and results from sports federations",
-  chooseSource:"Select Results Source:",
-  allSources:"All Sources",
-  national:"National Federations",
-  international:"International Source",
-  worldDesc:"World Taekwondo Federation",
-  officialResults:"Official Results",
-  competitionsLink:"Competitions",
-  africaDesc:"African Taekwondo Union",
-  europeDesc:"European Taekwondo Union",
-  asiaDesc:"Asian Taekwondo Union",
-  nationalTitle:"National Taekwondo Federations",
-  nationalDesc:"National competition results",
-  pending:"Results link verification pending",
-  waiting:"Awaiting source connection",
-  footer:"RAWABIT LIVE © 2026 — Sports Results Monitor"
-}
-
-};
-
-let currentLanguage =
-  localStorage.getItem("rawabitLanguage") || "ar";
-
-let activeSport = "all";
-
-function setLanguage(lang){
-
-  currentLanguage = lang;
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir =
-    lang === "ar" ? "rtl" : "ltr";
-
-  document.getElementById("langBtn").textContent =
-    lang === "ar" ? "English" : "العربية";
-
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-
-    const key = el.dataset.i18n;
-
-    if(translations[lang][key]){
-      el.textContent = translations[lang][key];
-    }
-
+search.addEventListener('input', function(){
+  const value = this.value.trim().toLowerCase();
+  sports.forEach(sport => {
+    sport.style.display =
+      sport.textContent.toLowerCase().includes(value)
+      ? '' : 'none';
   });
-
-  document.querySelectorAll("[data-i18n-placeholder]")
-    .forEach(el=>{
-
-      const key = el.dataset.i18nPlaceholder;
-
-      if(translations[lang][key]){
-        el.placeholder = translations[lang][key];
-      }
-
-    });
-
-  localStorage.setItem("rawabitLanguage",lang);
-
-}
-
-function toggleLanguage(){
-
-  setLanguage(currentLanguage === "ar" ? "en" : "ar");
-
-}
-
-function filterSport(sport,button){
-
-  activeSport = sport;
-
-  document.querySelectorAll(".filters button")
-    .forEach(b=>b.classList.remove("active"));
-
-  button.classList.add("active");
-
-  applyFilters();
-
-}
-
-function applyFilters(){
-
-  const query =
-    document.getElementById("search").value
-      .trim().toLowerCase();
-
-  const selectedSource =
-    document.getElementById("sourceFilter").value;
-
-  document.querySelectorAll("#results > .match")
-    .forEach(item=>{
-
-      const sportMatches =
-        activeSport === "all" ||
-        item.dataset.sport === activeSport;
-
-      if(item.dataset.sport === "taekwondo"){
-
-        let visibleSources = 0;
-
-        item.querySelectorAll(".source-item")
-          .forEach(source=>{
-
-            const sourceMatches =
-              selectedSource === "all" ||
-              source.dataset.source === selectedSource;
-
-            const searchMatches =
-              !query ||
-              source.innerText.toLowerCase().includes(query) ||
-              item.innerText.toLowerCase().includes(query);
-
-            const show =
-              sourceMatches && searchMatches;
-
-            source.hidden = !show;
-
-            if(show) visibleSources++;
-
-          });
-
-        const showCard =
-          sportMatches &&
-          (!query || item.innerText.toLowerCase().includes(query));
-
-        item.hidden = !showCard;
-
-      }else{
-
-        const searchMatches =
-          !query ||
-          item.innerText.toLowerCase().includes(query) ||
-          translations[currentLanguage][item.dataset.sport]
-            ?.toLowerCase().includes(query);
-
-        item.hidden = !(sportMatches && searchMatches);
-
-      }
-
-    });
-
-}
-
-document.getElementById("search")
-  .addEventListener("input",applyFilters);
-
-setLanguage(currentLanguage);
-
+});
 </script>
 
 </body>
