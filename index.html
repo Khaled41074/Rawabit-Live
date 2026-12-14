@@ -17,7 +17,7 @@ header{background:var(--navy);color:white;padding:17px 5%;display:flex;align-ite
 <body>
 <header>
   <div class="brand"><img src="Logo.png" alt="Rawabit Logo" onerror="this.style.display='none'"><div><h1>RAWABIT LIVE</h1><p>International Sports Results Platform</p></div></div>
-  <div class="header-right"><nav><a href="#home" data-i18n="navHome">الرئيسية</a><a href="#sports" data-i18n="navSports">الرياضات</a><a href="#live" data-i18n="navLive">النتائج المباشرة</a><a href="#sources" data-i18n="navSources">مصادر النتائج</a></nav><button class="lang-btn" id="languageBtn" type="button">English</button></div>
+  <div class="header-right"><nav><a href="#home" data-i18n="navHome">الرئيسية</a><a href="#sports" data-i18n="navSports">الرياضات</a><a href="#live" data-i18n="navLive">النتائج المباشرة</a><a href="#sources" data-i18n="navSources">مصادر النتائج</a></nav><button class="lang-btn" id="languageBtn" type="button" onclick="toggleLanguage()">English</button></div>
 </header>
 <section class="hero" id="home"><h2 data-i18n="heroTitle">متابعة النتائج الرياضية لحظة بلحظة</h2><p data-i18n="heroText">منصة روابط لمتابعة البطولات والنتائج الرياضية الدولية من المصادر الرسمية ومنصات النتائج المباشرة حول العالم.</p></section>
 <main class="container">
@@ -52,12 +52,44 @@ header{background:var(--navy);color:white;padding:17px 5%;display:flex;align-ite
 <script>
 'use strict';
 const translations={ar:{navHome:'الرئيسية',navSports:'الرياضات',navLive:'النتائج المباشرة',navSources:'مصادر النتائج',heroTitle:'متابعة النتائج الرياضية لحظة بلحظة',heroText:'منصة روابط لمتابعة البطولات والنتائج الرياضية الدولية من المصادر الرسمية ومنصات النتائج المباشرة حول العالم.',statSports:'رياضات معتمدة',statEvents:'مصادر متصلة حالياً',statSources:'مصادر نتائج متصلة',sportsTitle:'الرياضات المعتمدة',searchPlaceholder:'ابحث عن رياضة...',liveTitle:'🔴 البطولات والنتائج المباشرة',noResults:'لا توجد نتائج مباشرة متاحة حالياً',noResultsText:'سيتم عرض البيانات التي يتم استلامها والتحقق منها من المصادر المتصلة هنا.',awaiting:'في انتظار اتصال المصادر',sourcesTitle:'مصادر النتائج الرياضية',uptkdDesc:'التايكوندو – منصة نتائج وإدارة بطولات التايكوندو.',fencingDesc:'المبارزة – نتائج المباريات والمجموعات والأدوار.',iwfDesc:'رفع الأثقال – البيانات المباشرة للاتحاد الدولي.',uwwDesc:'المصارعة – الاتحاد الدولي للمصارعة ونتائج البطولات.',issfDesc:'الرماية – النتائج والجداول الرسمية للاتحاد الدولي.',athleticsDesc:'ألعاب القوى – نتائج المنافسات والأرقام القياسية.',judoDesc:'الجودو – القرعة والمباريات والنتائج والترتيب.',uipmDesc:'الخماسي الحديث – نتائج المسابقات وترتيب اللاعبين.',psaDesc:'الإسكواش – نتائج المباريات والتصنيف والبطولات.',aiDesc:'محرك لاكتشاف البطولات ومصادر النتائج والتحقق منها.',officialDesc:'مصادر الاتحادات الدولية والقارية والوطنية.',pending:'في انتظار الربط',pendingAI:'غير مفعل',powered:'Powered by Rawabit Sports',footerText:'International Sports Results & Live Coverage',refresh:'تحديث الآن',dataNote:'ملاحظة: استلام بيانات المصدر لا يعني بالضرورة أن كل حقول النتائج قد تم تفسيرها؛ يتم عرض البيانات الخام عند الحاجة لتجنب عرض نتائج غير مؤكدة.',connected:'متصل',error:'تعذر الاتصال',received:'تم استلام البيانات',noRecords:'تم الاتصال بالمصدر، لكن لم يتم التعرف تلقائياً على بنية النتائج. البيانات الخام متاحة أدناه.'},en:{navHome:'Home',navSports:'Sports',navLive:'Live Results',navSources:'Data Sources',heroTitle:'Follow Sports Results in Real Time',heroText:'Rawabit Live follows international sports competitions and results through official sources and specialized live-result platforms around the world.',statSports:'Supported Sports',statEvents:'Currently Connected Sources',statSources:'Connected Data Sources',sportsTitle:'Supported Sports',searchPlaceholder:'Search for a sport...',liveTitle:'🔴 Live Competitions & Results',noResults:'No live results currently available',noResultsText:'Verified data received from connected sources will appear here.',awaiting:'Waiting for source connection',sourcesTitle:'Sports Results Data Sources',uptkdDesc:'Taekwondo – Tournament management and live results platform.',fencingDesc:'Fencing – Match, pool and elimination results.',iwfDesc:'Weightlifting – International federation live data.',uwwDesc:'Wrestling – United World Wrestling competition results.',issfDesc:'Shooting – Official international competition results.',athleticsDesc:'Athletics – Competition results and records.',judoDesc:'Judo – Draws, matches, results and rankings.',uipmDesc:'Modern Pentathlon – Competition results and athlete rankings.',psaDesc:'Squash – Match results, rankings and tournaments.',aiDesc:'Discovery of competitions and results sources.',officialDesc:'International, continental and national federation sources.',pending:'Awaiting integration',pendingAI:'Not activated',powered:'Powered by Rawabit Sports',footerText:'International Sports Results & Live Coverage',refresh:'Refresh now',dataNote:'Note: Receiving source data does not guarantee that every result field has been interpreted. Raw data is shown when needed to avoid presenting unverified results.',connected:'Connected',error:'Connection failed',received:'Data received',noRecords:'Connected to the source, but its result structure was not recognized automatically. Raw data is available below.'}};
-let currentLanguage=localStorage.getItem('rawabitLanguage')==='en'?'en':'ar';
+// Read the saved language safely. Default language is Arabic.
+let currentLanguage='ar';
+try { currentLanguage=localStorage.getItem('rawabitLanguage')==='en'?'en':'ar'; } catch(e) { currentLanguage='ar'; }
 const IWF_PROXY_URL='https://rawabit-iwf.softskin2000.workers.dev/iwf'; // Cloudflare Worker endpoint
 const REFRESH_MS=15000;
-function t(key){return translations[currentLanguage][key]||key}
-function applyLanguage(lang){currentLanguage=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(translations[lang][k])el.placeholder=translations[lang][k]});document.querySelectorAll('[data-ar][data-en]').forEach(el=>el.textContent=lang==='ar'?el.dataset.ar:el.dataset.en);document.getElementById('languageBtn').textContent=lang==='ar'?'English':'العربية';document.title=lang==='ar'?'Rawabit Live | Sports Results':'Rawabit Live | International Sports Results';localStorage.setItem('rawabitLanguage',lang)}
-document.getElementById('languageBtn').addEventListener('click',()=>applyLanguage(currentLanguage==='ar'?'en':'ar'));
+function t(key){return (translations[currentLanguage] && translations[currentLanguage][key]) || key;}
+function applyLanguage(lang){
+  lang = lang === 'en' ? 'en' : 'ar';
+  currentLanguage=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(Object.prototype.hasOwnProperty.call(translations[lang],key)) el.textContent=translations[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key=el.getAttribute('data-i18n-placeholder');
+    if(Object.prototype.hasOwnProperty.call(translations[lang],key)) el.placeholder=translations[lang][key];
+  });
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=lang==='ar'?el.dataset.ar:el.dataset.en;});
+  const button=document.getElementById('languageBtn');
+  if(button){button.textContent=lang==='ar'?'English':'العربية';button.setAttribute('aria-label',lang==='ar'?'Switch language to English':'تغيير اللغة إلى العربية');}
+  document.title=lang==='ar'?'Rawabit Live | Sports Results':'Rawabit Live | International Sports Results';
+  try { localStorage.setItem('rawabitLanguage',lang); } catch(e) { /* storage may be unavailable; language still changes */ }
+  // Refresh all status labels that are generated dynamically.
+  document.querySelectorAll('[data-source]').forEach(card=>{
+    const badge=card.querySelector('[data-status]');
+    if(badge){badge.textContent=badge.classList.contains('connected')?t('connected'):badge.classList.contains('error')?t('error'):t(card.dataset.source==='ai'?'pendingAI':'pending');}
+  });
+  const status=document.getElementById('mainStatus');
+  if(status && (status.textContent.includes('IWF') || status.textContent.includes('IWF'))) status.textContent=(document.getElementById('mainIndicator').classList.contains('on')?t('connected'):t('error'))+' · IWF';
+  const updated=document.getElementById('lastUpdated');
+  if(updated && updated.textContent){const time=updated.textContent.split(': ').slice(1).join(': ');updated.textContent=(lang==='ar'?'آخر تحديث: ':'Last update: ')+time;}
+  const raw=document.getElementById('iwfRaw');
+  if(raw && !raw.classList.contains('hidden') && raw.textContent){/* raw source payload is language-neutral */}
+}
+// Global function is used by the visible language button.
+window.toggleLanguage=function(){applyLanguage(currentLanguage==='ar'?'en':'ar');};
 const searchInput=document.getElementById('sportSearch');searchInput.addEventListener('input',()=>{const value=searchInput.value.trim().toLowerCase();document.querySelectorAll('.sport').forEach(card=>{card.style.display=(card.textContent+' '+card.dataset.search).toLowerCase().includes(value)?'':'none'})});
 function setSourceState(id,state,updatedText=''){const card=document.querySelector(`[data-source="${id}"]`);if(!card)return;const badge=card.querySelector('[data-status]');badge.className='status'+(state==='connected'?' connected':state==='error'?' error':'');badge.textContent=state==='connected'?t('connected'):state==='error'?t('error'):t('pending');const stamp=card.querySelector('[data-updated]');if(stamp)stamp.textContent=updatedText}
 function formatTime(date){return new Intl.DateTimeFormat(currentLanguage==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(date)}
