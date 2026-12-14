@@ -6,46 +6,243 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101d35">
 <title>RAWABIT LIVE | International Sports Results</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;color:#17243a;font-family:Arial,Tahoma,sans-serif}
-header{background:#101d35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:bold}
-.logo img{width:52px;height:52px;object-fit:contain}
+
+body{
+ margin:0;
+ background:#f2f5fa;
+ color:#17243a;
+ font-family:Arial,Tahoma,sans-serif
+}
+
+header{
+ background:#101d35;
+ color:white;
+ padding:18px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:24px;
+ font-weight:bold
+}
+
+.logo img{
+ width:52px;
+ height:52px;
+ object-fit:contain
+}
+
 .logo span{color:#32b878}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
-.hero{background:linear-gradient(120deg,#102442,#1769aa);color:white;padding:40px 6%}
-.hero h1{font-size:29px;margin:0 0 12px}
-.hero p{line-height:1.8;color:#d5e4f4}
-main{max-width:1200px;margin:25px auto;padding:0 18px}
+
+nav{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:13px
+}
+
+.hero{
+ background:linear-gradient(120deg,#102442,#1769aa);
+ color:white;
+ padding:40px 6%
+}
+
+.hero h1{
+ font-size:29px;
+ margin:0 0 12px
+}
+
+.hero p{
+ line-height:1.8;
+ color:#d5e4f4
+}
+
+main{
+ max-width:1200px;
+ margin:25px auto;
+ padding:0 18px
+}
+
 h2{font-size:21px}
-.muted{color:#7a8698;font-size:13px;line-height:1.7}
-.search{width:100%;padding:14px;border:1px solid #dce2eb;border-radius:10px;font-size:15px;margin:12px 0}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
-.filters button{border:0;border-radius:20px;padding:10px 15px;background:white;white-space:nowrap;cursor:pointer}
-.filters button.active{background:#101d35;color:white}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.card{background:white;padding:17px;border-radius:12px;border:1px solid #e7ebf1;min-width:0}
-.card h3{margin:0 0 9px;font-size:16px}
-.card p{font-size:13px;color:#7a8698;line-height:1.6}
-.status{display:inline-block;padding:6px 9px;border-radius:20px;font-size:11px;background:#fff3d9;color:#94630a}
-.status.ok{background:#e5f7ee;color:#16794b}
-.status.error{background:#fdeaea;color:#a52b2b}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-.stat{background:white;padding:18px;border-radius:12px}
-.stat strong{display:block;font-size:25px;color:#1769aa;margin-bottom:5px}
+
+.muted{
+ color:#7a8698;
+ font-size:13px;
+ line-height:1.7
+}
+
+.search{
+ width:100%;
+ padding:14px;
+ border:1px solid #dce2eb;
+ border-radius:10px;
+ font-size:15px;
+ margin:12px 0
+}
+
+.filters{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:10px 0
+}
+
+.filters button{
+ border:0;
+ border-radius:20px;
+ padding:10px 15px;
+ background:white;
+ white-space:nowrap;
+ cursor:pointer
+}
+
+.filters button.active{
+ background:#101d35;
+ color:white
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px
+}
+
+.card{
+ background:white;
+ padding:17px;
+ border-radius:12px;
+ border:1px solid #e7ebf1;
+ min-width:0
+}
+
+.card h3{
+ margin:0 0 9px;
+ font-size:16px
+}
+
+.card p{
+ font-size:13px;
+ color:#7a8698;
+ line-height:1.6
+}
+
+.status{
+ display:inline-block;
+ padding:6px 9px;
+ border-radius:20px;
+ font-size:11px;
+ background:#fff3d9;
+ color:#94630a
+}
+
+.status.ok{
+ background:#e5f7ee;
+ color:#16794b
+}
+
+.status.error{
+ background:#fdeaea;
+ color:#a52b2b
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:20px 0
+}
+
+.stat{
+ background:white;
+ padding:18px;
+ border-radius:12px
+}
+
+.stat strong{
+ display:block;
+ font-size:25px;
+ color:#1769aa;
+ margin-bottom:5px
+}
+
 .stat small{color:#7a8698}
-.filters button:focus,button:focus{outline:2px solid #1769aa}
+
+.filters button:focus,
+button:focus{
+ outline:2px solid #1769aa
+}
+
 #iwfResults{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:white;font-size:13px}
-th,td{padding:11px;border-bottom:1px solid #e7ebf1;text-align:center;white-space:nowrap}
-th{background:#102442;color:white}
-.good{color:#16834e;font-weight:bold}
-.bad{color:#c43c3c;font-weight:bold}
-button.refresh{background:#1769aa;color:white;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
-.source-link{color:#1769aa;text-decoration:none;font-size:13px}
-footer{text-align:center;background:#101d35;color:#c5d2e0;padding:25px;margin-top:40px;font-size:12px;line-height:2}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:white;
+ font-size:13px
+}
+
+th,td{
+ padding:11px;
+ border-bottom:1px solid #e7ebf1;
+ text-align:center;
+ white-space:nowrap
+}
+
+th{
+ background:#102442;
+ color:white
+}
+
+.good{
+ color:#16834e;
+ font-weight:bold
+}
+
+.bad{
+ color:#c43c3c;
+ font-weight:bold
+}
+
+button.refresh{
+ background:#1769aa;
+ color:white;
+ border:0;
+ padding:10px 16px;
+ border-radius:8px;
+ cursor:pointer
+}
+
+.source-link{
+ color:#1769aa;
+ text-decoration:none;
+ font-size:13px
+}
+
+footer{
+ text-align:center;
+ background:#101d35;
+ color:#c5d2e0;
+ padding:25px;
+ margin-top:40px;
+ font-size:12px;
+ line-height:2
+}
+
 @media(max-width:700px){
  header{padding:15px}
  .logo{font-size:20px}
@@ -57,9 +254,13 @@ footer{text-align:center;background:#101d35;color:#c5d2e0;padding:25px;margin-to
  .stat strong{font-size:21px}
  nav{gap:10px}
 }
-@media(max-width:400px){.grid{grid-template-columns:1fr}}
+
+@media(max-width:400px){
+ .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -67,6 +268,7 @@ footer{text-align:center;background:#101d35;color:#c5d2e0;padding:25px;margin-to
   <img src="Logo.png" alt="Rawabit Logo">
   RAWABIT <span>LIVE</span>
  </div>
+
  <nav>
   <a href="#sports">الرياضات</a>
   <a href="#live">النتائج المباشرة</a>
@@ -76,20 +278,41 @@ footer{text-align:center;background:#101d35;color:#c5d2e0;padding:25px;margin-to
 
 <section class="hero">
  <h1>منصة روابط للنتائج الرياضية الدولية</h1>
- <p>متابعة البطولات واللاعبين والنتائج لحظة بلحظة من المصادر الرسمية ومنصات النتائج المتخصصة حول العالم.</p>
+ <p>
+ متابعة البطولات واللاعبين والنتائج لحظة بلحظة
+ من المصادر الرسمية ومنصات النتائج المتخصصة حول العالم.
+ </p>
 </section>
 
 <main>
 
 <section class="stats">
- <div class="stat"><strong>09</strong><small>رياضات معتمدة</small></div>
- <div class="stat"><strong id="connectedCount">0</strong><small>مصادر متصلة فعلياً</small></div>
- <div class="stat"><strong id="liveCount">0</strong><small>جلسات LIVE مقروءة</small></div>
+ <div class="stat">
+  <strong>09</strong>
+  <small>رياضات معتمدة</small>
+ </div>
+
+ <div class="stat">
+  <strong id="connectedCount">0</strong>
+  <small>مصادر متصلة فعلياً</small>
+ </div>
+
+ <div class="stat">
+  <strong id="liveCount">0</strong>
+  <small>جلسات نتائج مقروءة</small>
+ </div>
 </section>
 
 <section id="sports">
+
  <h2>الرياضات المعتمدة</h2>
- <input id="search" class="search" placeholder="ابحث عن رياضة أو بطولة أو لاعب...">
+
+ <input
+  id="search"
+  class="search"
+  placeholder="ابحث عن رياضة أو بطولة أو لاعب..."
+ >
+
  <div class="filters">
   <button class="active" data-filter="all">الكل</button>
   <button data-filter="taekwondo">التايكوندو</button>
@@ -102,40 +325,160 @@ footer{text-align:center;background:#101d35;color:#c5d2e0;padding:25px;margin-to
   <button data-filter="pentathlon">الخماسي الحديث</button>
   <button data-filter="squash">الإسكواش</button>
  </div>
+
  <div class="grid" id="sportsGrid">
-  <div class="card" data-sport="taekwondo"><h3>🥋 التايكوندو</h3><p>Taekwondo</p><span class="status">بانتظار الربط</span></div>
-  <div class="card" data-sport="fencing"><h3>🤺 السلاح</h3><p>Fencing</p><span class="status">بانتظار الربط</span></div>
-  <div class="card" data-sport="weightlifting"><h3>🏋️ رفع الأثقال</h3><p>Weightlifting</p><span class="status" id="iwfSportStatus">جاري اختبار المصدر</span></div>
-  <div class="card" data-sport="wrestling"><h3>🤼 المصارعة</h3><p>Wrestling</p><span class="status">بانتظار الربط</span></div>
-  <div class="card" data-sport="shooting"><h3>🎯 الرماية</h3><p>Shooting</p><span class="status">بانتظار الربط</span></div>
-  <div class="card" data-sport="athletics"><h3>🏃 ألعاب القوى</h3><p>Athletics</p><span class="status">بانتظار الربط</span></div>
-  <div class="card" data-sport="judo"><h3>🥋 الجودو</h3><p>Judo</p><span class="status">بانتظار الربط</span></div>
-  <div class="card" data-sport="pentathlon"><h3>🏅 الخماسي الحديث</h3><p>Modern Pentathlon</p><span class="status">بانتظار الربط</span></div>
-  <div class="card" data-sport="squash"><h3>🎾 الإسكواش</h3><p>Squash</p><span class="status">بانتظار الربط</span></div>
+
+  <div class="card" data-sport="taekwondo">
+   <h3>🥋 التايكوندو</h3>
+   <p>Taekwondo</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card" data-sport="fencing">
+   <h3>🤺 السلاح</h3>
+   <p>Fencing</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card" data-sport="weightlifting">
+   <h3>🏋️ رفع الأثقال</h3>
+   <p>Weightlifting</p>
+   <span class="status" id="iwfSportStatus">جاري الاتصال</span>
+  </div>
+
+  <div class="card" data-sport="wrestling">
+   <h3>🤼 المصارعة</h3>
+   <p>Wrestling</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card" data-sport="shooting">
+   <h3>🎯 الرماية</h3>
+   <p>Shooting</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card" data-sport="athletics">
+   <h3>🏃 ألعاب القوى</h3>
+   <p>Athletics</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card" data-sport="judo">
+   <h3>🥋 الجودو</h3>
+   <p>Judo</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card" data-sport="pentathlon">
+   <h3>🏅 الخماسي الحديث</h3>
+   <p>Modern Pentathlon</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card" data-sport="squash">
+   <h3>🎾 الإسكواش</h3>
+   <p>Squash</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
  </div>
 </section>
 
 <section id="live" style="margin-top:40px">
+
  <h2>🔴 النتائج المباشرة</h2>
- <p class="muted">النتائج المعروضة هنا تُقرأ من مصادر البيانات المتصلة. لا يتم إنشاء نتائج افتراضية.</p>
- <div id="liveSessions">
-  <div class="card">في انتظار قراءة مصادر النتائج المباشرة.</div>
+
+ <p class="muted">
+ النتائج المعروضة تُقرأ من مصادر البيانات المتصلة.
+ لا يتم إنشاء نتائج افتراضية.
+ </p>
+
+ <div style="margin-bottom:12px">
+  <button class="refresh" id="refreshButton">
+   تحديث النتائج الآن
+  </button>
+  <span class="muted" id="lastUpdate"></span>
  </div>
+
+ <div id="liveSessions">
+  <div class="card">جاري الاتصال بمصدر النتائج...</div>
+ </div>
+
 </section>
 
 <section id="sources" style="margin-top:40px">
+
  <h2>مصادر النتائج والبطولات</h2>
- <p class="muted">نعتمد البحث في المنصات المتخصصة والمصادر الرسمية، مع التحقق من توفر البيانات قبل عرضها.</p>
+
+ <p class="muted">
+ نعتمد المنصات المتخصصة والمصادر الرسمية،
+ مع التحقق من توفر البيانات قبل عرضها.
+ </p>
+
  <div class="grid">
-  <div class="card"><h3>🥋 UPTKD</h3><p>منصة نتائج بطولات التايكوندو.</p><span class="status">بانتظار اكتشاف رابط البطولة</span></div>
-  <div class="card"><h3>🤺 Fencing Time Live</h3><p>نتائج السلاح والمجموعات والأدوار.</p><span class="status">بانتظار اكتشاف رابط البطولة</span></div>
-  <div class="card"><h3>🏋️ IWF Scoreboard</h3><p>المحاولات والخطف والنتر والمجموع والترتيب.</p><a class="source-link" href="https://scoreboard.iwf.sport/live-scoreboard/" target="_blank" rel="noopener">فتح المصدر الرسمي</a><br><span class="status" id="iwfSourceStatus">جاري اختبار الاتصال</span></div>
-  <div class="card"><h3>🤼 UWW</h3><p>الاتحاد الدولي للمصارعة ونتائج البطولات.</p><span class="status">بانتظار الربط</span></div>
-  <div class="card"><h3>🎯 ISSF</h3><p>مصادر الاتحاد الدولي للرماية.</p><span class="status">بانتظار الربط</span></div>
-  <div class="card"><h3>🏃 World Athletics</h3><p>نتائج ألعاب القوى والبطولات.</p><span class="status">بانتظار الربط</span></div>
-  <div class="card"><h3>🥋 IJF / JudoManager</h3><p>نتائج الجودو والمنافسات.</p><span class="status">بانتظار الربط</span></div>
-  <div class="card"><h3>🏅 UIPM</h3><p>نتائج الخماسي الحديث.</p><span class="status">بانتظار الربط</span></div>
-  <div class="card"><h3>🎾 PSA</h3><p>نتائج بطولات الاسكواش.</p><span class="status">بانتظار الربط</span></div>
+
+  <div class="card">
+   <h3>🥋 UPTKD</h3>
+   <p>منصة نتائج بطولات التايكوندو.</p>
+   <span class="status">بانتظار اكتشاف رابط البطولة</span>
+  </div>
+
+  <div class="card">
+   <h3>🤺 Fencing Time Live</h3>
+   <p>نتائج السلاح والمجموعات والأدوار.</p>
+   <span class="status">بانتظار اكتشاف رابط البطولة</span>
+  </div>
+
+  <div class="card">
+   <h3>🏋️ IWF Scoreboard</h3>
+   <p>المحاولات والخطف والنتر والمجموع والترتيب.</p>
+   <a class="source-link"
+      href="https://scoreboard.iwf.sport/live-scoreboard/"
+      target="_blank"
+      rel="noopener">
+      فتح المصدر الرسمي
+   </a>
+   <br><br>
+   <span class="status" id="iwfSourceStatus">جاري اختبار الاتصال</span>
+  </div>
+
+  <div class="card">
+   <h3>🤼 UWW</h3>
+   <p>الاتحاد الدولي للمصارعة ونتائج البطولات.</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card">
+   <h3>🎯 ISSF</h3>
+   <p>مصادر الاتحاد الدولي للرماية.</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card">
+   <h3>🏃 World Athletics</h3>
+   <p>نتائج ألعاب القوى والبطولات.</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card">
+   <h3>🥋 IJF / JudoManager</h3>
+   <p>نتائج الجودو والمنافسات.</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card">
+   <h3>🏅 UIPM</h3>
+   <p>نتائج الخماسي الحديث.</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
+  <div class="card">
+   <h3>🎾 PSA</h3>
+   <p>نتائج بطولات الإسكواش.</p>
+   <span class="status">بانتظار الربط</span>
+  </div>
+
  </div>
 </section>
 
@@ -148,89 +491,340 @@ footer{text-align:center;background:#101d35;color:#c5d2e0;padding:25px;margin-to
 </footer>
 
 <script>
-const IWF_API="https://scoreboard.iwf.sport/live-scoreboard/state.json";
-let activeFilter="all";
 
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+// ======================================
+// RAWABIT LIVE - CONFIGURATION
+// ======================================
+
+const IWF_API =
+ "https://rawabit-iwf.softskin2000.workers.dev/";
+
+const REFRESH_INTERVAL = 15000;
+
+let activeFilter = "all";
+let iwfLoading = false;
+let refreshTimer = null;
+
+
+// ======================================
+// SECURITY: HTML ESCAPING
+// ======================================
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
  })[c]);
 }
 
-function attempts(items){
- if(!Array.isArray(items))return "—";
- return items.map(a=>{
-  if(a.status==="good")return '<span class="good">'+escapeHTML(a.value)+' ✓</span>';
-  if(a.status==="bad")return '<span class="bad">'+escapeHTML(a.value)+' ✕</span>';
-  if(a.status==="current")return '<b>'+escapeHTML(a.value)+' ◉</b>';
+
+// ======================================
+// ATTEMPTS DISPLAY
+// ======================================
+
+function attempts(items) {
+
+ if (!Array.isArray(items)) return "—";
+
+ return items.map(a => {
+
+  if (a.status === "good") {
+   return '<span class="good">' +
+    escapeHTML(a.value) + ' ✓</span>';
+  }
+
+  if (a.status === "bad") {
+   return '<span class="bad">' +
+    escapeHTML(a.value) + ' ✕</span>';
+  }
+
+  if (a.status === "current") {
+   return '<b>' + escapeHTML(a.value) + ' ◉</b>';
+  }
+
+  if (a.status === "declared") {
+   return '<b>' + escapeHTML(a.value) + ' ...</b>';
+  }
+
   return escapeHTML(a.value);
+
  }).join(" / ");
 }
 
-function applyFilters(){
- const q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll("#sportsGrid .card").forEach(card=>{
-  const sportMatch=activeFilter==="all"||card.dataset.sport===activeFilter;
-  const textMatch=card.textContent.toLowerCase().includes(q);
-  card.style.display=sportMatch&&textMatch?"":"none";
- });
-}
 
-document.querySelectorAll(".filters button").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  activeFilter=button.dataset.filter;
-  applyFilters();
- });
-});
-document.getElementById("search").addEventListener("input",applyFilters);
+// ======================================
+// SPORTS FILTER
+// ======================================
 
-async function loadIWF(){
- const sourceStatus=document.getElementById("iwfSourceStatus");
- const sportStatus=document.getElementById("iwfSportStatus");
- try{
-  const response=await fetch(IWF_API,{cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  if(!data.ready||!data.payload)throw new Error("البيانات غير جاهزة");
-  const p=data.payload;
-  const rows=Array.isArray(p.rows)?p.rows:[];
-  sourceStatus.textContent="تمت قراءة البيانات";
-  sourceStatus.className="status ok";
-  sportStatus.textContent="تمت قراءة المصدر";
-  sportStatus.className="status ok";
-  document.getElementById("connectedCount").textContent="1";
-  document.getElementById("liveCount").textContent="1";
+function applyFilters() {
 
-  let html='<div class="card"><h3>🏋️ '+escapeHTML(p.event)+'</h3>';
-  html+='<p>الجلسة: '+escapeHTML(p.session)+'</p>';
-  html+='<p>نوع الرفعة: '+escapeHTML(p.discipline)+'</p>';
-  html+='<p>آخر تحديث من الخادم: '+new Date(data.serverAt).toLocaleString()+'</p>';
-  html+='<div style="overflow-x:auto"><table><thead><tr><th>اللاعب</th><th>الدولة</th><th>الخطف</th><th>النتر</th><th>المجموع</th></tr></thead><tbody>';
-  rows.forEach(r=>{
-   html+='<tr><td>'+escapeHTML(r.name)+'</td>';
-   html+='<td>'+escapeHTML(r.nation)+'</td>';
-   html+='<td>'+attempts(r.snatch)+'</td>';
-   html+='<td>'+attempts(r.cleanjerk)+'</td>';
-   html+='<td>'+escapeHTML(r.total)+'</td></tr>';
+ const q = document.getElementById("search")
+  .value.toLowerCase();
+
+ document.querySelectorAll("#sportsGrid .card")
+  .forEach(card => {
+
+   const sportMatch =
+    activeFilter === "all" ||
+    card.dataset.sport === activeFilter;
+
+   const textMatch =
+    card.textContent.toLowerCase().includes(q);
+
+   card.style.display =
+    sportMatch && textMatch ? "" : "none";
+
   });
-  html+='</tbody></table></div></div>';
-  document.getElementById("liveSessions").innerHTML=html;
- }catch(error){
-  sourceStatus.textContent="تعذر الاتصال المباشر";
-  sourceStatus.className="status error";
-  sportStatus.textContent="لم يتم التحقق من الاتصال";
-  sportStatus.className="status error";
-  document.getElementById("connectedCount").textContent="0";
-  document.getElementById("liveCount").textContent="0";
-  document.getElementById("liveSessions").innerHTML=
-   '<div class="card"><b>لم نتمكن من قراءة IWF مباشرة من المتصفح.</b><p class="muted">'+escapeHTML(error.message)+'</p><p class="muted">قد نحتاج إلى وسيط بيانات عبر GitHub Actions إذا كانت سياسة المصدر تمنع الاتصال المباشر.</p></div>';
- }
 }
+
+
+document.querySelectorAll(".filters button")
+ .forEach(button => {
+
+  button.addEventListener("click", () => {
+
+   document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
+   button.classList.add("active");
+
+   activeFilter = button.dataset.filter;
+
+   applyFilters();
+
+  });
+
+ });
+
+
+document.getElementById("search")
+ .addEventListener("input", applyFilters);
+
+
+// ======================================
+// IWF DATA CONNECTION
+// ======================================
+
+async function loadIWF() {
+
+ if (iwfLoading) return;
+
+ iwfLoading = true;
+
+ const sourceStatus =
+  document.getElementById("iwfSourceStatus");
+
+ const sportStatus =
+  document.getElementById("iwfSportStatus");
+
+ const liveSessions =
+  document.getElementById("liveSessions");
+
+ try {
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+   () => controller.abort(),
+   12000
+  );
+
+  let response;
+
+  try {
+   response = await fetch(IWF_API, {
+    method: "GET",
+    cache: "no-store",
+    signal: controller.signal
+   });
+  } finally {
+   clearTimeout(timeout);
+  }
+
+  if (!response.ok) {
+   throw new Error("HTTP " + response.status);
+  }
+
+  const data = await response.json();
+
+  if (!data.ready || !data.payload) {
+   throw new Error("IWF data not ready");
+  }
+
+  const p = data.payload;
+
+  const rows =
+   Array.isArray(p.rows) ? p.rows : [];
+
+  // CONNECTION STATUS
+
+  sourceStatus.textContent =
+   "متصل - تم جلب البيانات";
+
+  sourceStatus.className = "status ok";
+
+  sportStatus.textContent =
+   "المصدر متصل";
+
+  sportStatus.className = "status ok";
+
+  document.getElementById("connectedCount")
+   .textContent = "1";
+
+  document.getElementById("liveCount")
+   .textContent = rows.length > 0 ? "1" : "0";
+
+
+  // EVENT INFORMATION
+
+  let html = '<div class="card">';
+
+  html += '<h3>🏋️ ' +
+   escapeHTML(p.event) + '</h3>';
+
+  html += '<p><b>الجلسة:</b> ' +
+   escapeHTML(p.session) + '</p>';
+
+  html += '<p><b>نوع الرفعة:</b> ' +
+   escapeHTML(p.discipline) + '</p>';
+
+  html += '<p><b>عدد اللاعبين:</b> ' +
+   rows.length + '</p>';
+
+  const serverDate = data.serverAt
+   ? new Date(data.serverAt).toLocaleString("ar-EG")
+   : "غير متاح";
+
+  html += '<p><b>آخر تحديث من المصدر:</b> ' +
+   escapeHTML(serverDate) + '</p>';
+
+
+  // RESULTS TABLE
+
+  html += '<div id="iwfResults">';
+
+  html += '<table>';
+
+  html += '<thead><tr>';
+
+  html += '<th>اللاعب</th>';
+  html += '<th>الدولة</th>';
+  html += '<th>الخطف</th>';
+  html += '<th>النتر</th>';
+  html += '<th>المجموع</th>';
+
+  html += '</tr></thead><tbody>';
+
+
+  rows.forEach(r => {
+
+   html += '<tr>';
+
+   html += '<td>' +
+    escapeHTML(r.name) + '</td>';
+
+   html += '<td>' +
+    escapeHTML(r.nation) + '</td>';
+
+   html += '<td>' +
+    attempts(r.snatch) + '</td>';
+
+   html += '<td>' +
+    attempts(r.cleanjerk) + '</td>';
+
+   html += '<td>' +
+    escapeHTML(r.total) + '</td>';
+
+   html += '</tr>';
+
+  });
+
+
+  html += '</tbody></table>';
+
+  html += '</div></div>';
+
+
+  liveSessions.innerHTML = html;
+
+
+  // LAST UPDATE
+
+  document.getElementById("lastUpdate")
+   .textContent =
+   "آخر تحديث للموقع: " +
+   new Date().toLocaleTimeString("ar-EG");
+
+
+ } catch (error) {
+
+  sourceStatus.textContent =
+   "تعذر الاتصال";
+
+  sourceStatus.className =
+   "status error";
+
+  sportStatus.textContent =
+   "تعذر قراءة المصدر";
+
+  sportStatus.className =
+   "status error";
+
+  document.getElementById("connectedCount")
+   .textContent = "0";
+
+  document.getElementById("liveCount")
+   .textContent = "0";
+
+  liveSessions.innerHTML =
+   '<div class="card">' +
+   '<b>تعذر جلب بيانات IWF.</b>' +
+   '<p class="muted">' +
+   escapeHTML(error.message) +
+   '</p></div>';
+
+  console.error("Rawabit IWF Error:", error);
+
+ } finally {
+
+  iwfLoading = false;
+
+  clearTimeout(refreshTimer);
+
+  refreshTimer = setTimeout(
+   loadIWF,
+   REFRESH_INTERVAL
+  );
+
+ }
+
+}
+
+
+// ======================================
+// MANUAL REFRESH
+// ======================================
+
+document.getElementById("refreshButton")
+ .addEventListener("click", () => {
+
+  clearTimeout(refreshTimer);
+
+  loadIWF();
+
+ });
+
+
+// ======================================
+// START RAWABIT LIVE
+// ======================================
 
 loadIWF();
-setInterval(loadIWF,15000);
+
 </script>
+
 </body>
 </html>
